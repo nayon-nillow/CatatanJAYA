@@ -8,21 +8,22 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('pesanans', function (Blueprint $table) {
+        Schema::create('air_minumans', function (Blueprint $table) {
             $table->id();
-            $table->string('kode_pesanan');
             $table->string('nama_pelanggan');
-            $table->date('tanggal');
+            $table->string('varian_barang');
+            $table->integer('harga_satuan');
+            $table->integer('jumlah_beli');
             $table->integer('total_harga');
-            $table->integer('uang_bayar');
-            $table->integer('kembalian');
-            $table->integer('keep_change')->default(0);
+            $table->enum('status', ['belum', 'sudah'])->default('belum');
+            $table->date('tanggal_list');
+            $table->date('tanggal_bayar')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('pesanans');
+        Schema::dropIfExists('air_minumans');
     }
 };
