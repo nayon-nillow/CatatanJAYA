@@ -1,13 +1,8 @@
 <?php
 
-// Siapkan folder temporary yang bisa ditulis di Vercel (/tmp)
-$storage = '/tmp/storage';
 $dirs = [
-    $storage . '/app',
-    $storage . '/framework/cache/data',
-    $storage . '/framework/sessions',
-    $storage . '/framework/views',
-    $storage . '/logs',
+    '/tmp/views',
+    '/tmp/cache',
 ];
 
 foreach ($dirs as $dir) {
@@ -16,11 +11,8 @@ foreach ($dirs as $dir) {
     }
 }
 
-// Set semua path & driver penting ke $_ENV dan $_SERVER agar dibaca Laravel
 $env = [
-    'APP_STORAGE'          => $storage,
-    'LARAVEL_STORAGE_PATH' => $storage,
-    'VIEW_COMPILED_PATH'   => $storage . '/framework/views',
+    'VIEW_COMPILED_PATH'   => '/tmp/views',
     'APP_PACKAGES_CACHE'   => '/tmp/packages.php',
     'APP_SERVICES_CACHE'   => '/tmp/services.php',
     'APP_CONFIG_CACHE'     => '/tmp/config.php',
